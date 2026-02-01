@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medidores de Temperatura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-light: #302b63;
+            --primary-glow: #ff4b2b; /* Cambiado a un tono cálido para temperatura */
+            --text-white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-hover: rgba(255, 255, 255, 0.2);
+            --silver-accent: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at center, var(--bg-light), var(--bg-dark));
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--primary-glow);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 30px;
+            transition: 0.3s;
+            border: 1px solid var(--primary-glow);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-glow);
+            color: var(--bg-dark);
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(255, 75, 43, 0.2);
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h2.section-title {
+            border-left: 5px solid var(--primary-glow);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: var(--silver-accent);
+        }
+
+        .general-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .card-link {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-link:hover {
+            background: var(--card-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 75, 43, 0.2);
+            border-color: var(--primary-glow);
+        }
+
+        .card-link i {
+            margin-left: 10px;
+            color: var(--primary-glow);
+        }
+
+        .dropdown-container {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        details { width: 100%; transition: all 0.3s ease; }
+
+        summary {
+            padding: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), transparent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+            color: var(--primary-glow);
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        summary:after {
+            content: '\f078';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            transition: transform 0.3s;
+        }
+
+        details[open] summary:after { transform: rotate(180deg); }
+
+        .dropdown-content {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 600px) {
+            .general-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Inicio
+    </a>
+
+    <header>
+        <h1>Instrumentos de Temperatura</h1>
+        <p style="opacity: 0.7;">Explora las tecnologías de medición térmica</p>
+    </header>
+
+    <main>
+        <h2 class="section-title">Principales Instrumentos</h2>
+        <div class="general-grid">
+            <a href="detalleTemp.html?id=vidrio" class="card-link">Termómetro de Vidrio <i class="fa-solid fa-thermometer"></i></a>
+            <a href="detalleTemp.html?id=bulbo_capilar" class="card-link">Bulbo y Capilar <i class="fa-solid fa-circle-nodes"></i></a>
+            <a href="detalleTemp.html?id=actuados_liquido" class="card-link">Actuados por Líquido <i class="fa-solid fa-droplet"></i></a>
+            <a href="detalleTemp.html?id=actuados_vapor" class="card-link">Actuados por Vapor <i class="fa-solid fa-smog"></i></a>
+            <a href="detalleTemp.html?id=actuados_gas" class="card-link">Actuados por Gas <i class="fa-solid fa-wind"></i></a>
+            <a href="detalleTemp.html?id=actuados_mercurio" class="card-link">Actuados por Mercurio <i class="fa-solid fa-flask"></i></a>
+            <a href="detalleTemp.html?id=ultrasonicos" class="card-link">Termómetros Ultrasónicos <i class="fa-solid fa-wave-square"></i></a>
+            <a href="detalleTemp.html?id=cuarzo" class="card-link">Cristal de Cuarzo <i class="fa-solid fa-gem"></i></a>
+        </div>
+
+        <h2 class="section-title">Categorías Especializadas</h2>
+
+        <div class="dropdown-container">
+            <details>
+                <summary><i class="fa-solid fa-bolt"></i> Termómetros de Resistencia (RTD)</summary>
+                <div class="dropdown-content">
+                    <a href="detalleTemp.html?id=platino" class="card-link">Platino (PTR) <i class="fa-solid fa-chevron-right"></i></a>
+                    <a href="detalleTemp.html?id=cobre" class="card-link">Cobre <i class="fa-solid fa-chevron-right"></i></a>
+                    <a href="detalleTemp.html?id=niquel" class="card-link">Níquel <i class="fa-solid fa-chevron-right"></i></a>
+                    <a href="detalleTemp.html?id=niquel_hierro" class="card-link">Níquel-Hierro <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </details>
+        </div>
+
+        <div class="dropdown-container">
+            <details>
+                <summary><i class="fa-solid fa-eye"></i> Pirómetros (Sin Contacto)</summary>
+                <div class="dropdown-content">
+                    <a href="detalleTemp.html?id=piro_radiacion" class="card-link">Radiación <i class="fa-solid fa-sun"></i></a>
+                    <a href="detalleTemp.html?id=piro_infrarrojo" class="card-link">Infrarrojo <i class="fa-solid fa-wifi"></i></a>
+                    <a href="detalleTemp.html?id=piro_fotoelectrico" class="card-link">Fotoeléctrico <i class="fa-solid fa-lightbulb"></i></a>
+                    <a href="detalleTemp.html?id=piro_dos_colores" class="card-link">Dos Colores <i class="fa-solid fa-palette"></i></a>
+                    <a href="detalleTemp.html?id=piro_radiacion_total" class="card-link">Radiación Total <i class="fa-solid fa-fire-extinguisher"></i></a>
+                    <a href="detalleTemp.html?id=piro_optico" class="card-link">Óptico (Desaparición) <i class="fa-solid fa-eye-slash"></i></a>
+                </div>
+            </details>
+        </div>
+
+        <div class="dropdown-container">
+            <details>
+                <summary><i class="fa-solid fa-microchip"></i> Termopares</summary>
+                <div class="dropdown-content">
+                    <a href="detalleTemp.html?id=tipo_e" class="card-link">Tipo E <i class="fa-solid fa-plus"></i></a>
+                    <a href="detalleTemp.html?id=tipo_t" class="card-link">Tipo T <i class="fa-solid fa-plus"></i></a>
+                    <a href="detalleTemp.html?id=tipo_j" class="card-link">Tipo J <i class="fa-solid fa-plus"></i></a>
+                    <a href="detalleTemp.html?id=tipo_k" class="card-link">Tipo K <i class="fa-solid fa-plus"></i></a>
+                    <a href="detalleTemp.html?id=tipo_r" class="card-link">Tipo R <i class="fa-solid fa-plus"></i></a>
+                    <a href="detalleTemp.html?id=tipo_s" class="card-link">Tipo S <i class="fa-solid fa-plus"></i></a>
+                    <a href="detalleTemp.html?id=tipo_b" class="card-link">Tipo B <i class="fa-solid fa-plus"></i></a>
+                    <a href="detalleTemp.html?id=tipo_n" class="card-link">Tipo N <i class="fa-solid fa-plus"></i></a>
+                    <a href="detalleTemp.html?id=superficie" class="card-link">Superficie (Skin) <i class="fa-solid fa-hand-pointer"></i></a>
+                </div>
+            </details>
+        </div>
+    </main>
+
+    <footer>
+        IQF01SV-25<br>
+        Universidad Tecnológica San Juan Del Rio Querétaro
+    </footer>
+
+</body>
+</html>

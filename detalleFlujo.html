@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Flujo - Información Técnica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-light: #302b63;
+            --primary-glow: #f7971e;
+            --text-white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: radial-gradient(circle at center, var(--bg-light), var(--bg-dark));
+            color: var(--text-white);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 100px auto 50px;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .back-btn {
+            position: fixed; top: 20px; left: 20px;
+            text-decoration: none; color: var(--primary-glow);
+            padding: 10px 25px; background: rgba(0,0,0,0.5);
+            border-radius: 30px; border: 1px solid var(--primary-glow);
+            transition: 0.3s; z-index: 1000;
+        }
+
+        .back-btn:hover { background: var(--primary-glow); color: #000; }
+
+        h1 { color: var(--primary-glow); border-bottom: 2px solid var(--primary-glow); padding-bottom: 10px; margin-bottom: 30px; }
+        h3 { color: #ffd200; margin-top: 30px; font-size: 1.3rem; }
+        p, li { opacity: 0.95; white-space: pre-wrap; margin-bottom: 10px; }
+        ul { margin-bottom: 20px; }
+
+        .img-container {
+            width: 100%; height: auto; min-height: 300px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px; margin: 20px 0;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px dashed rgba(255,255,255,0.1);
+        }
+        .img-container img { max-width: 100%; border-radius: 10px; }
+
+        .warning-box {
+            background: rgba(255, 0, 0, 0.1);
+            border-left: 5px solid #ff4b2b;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="flujo.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+
+    <div class="container" id="content"></div>
+
+    <script>
+        const data = {
+            coriolis: {
+                title: "Medidor Coriolis",
+                info: `● Definición y características
+Es un instrumento que mide directamente el flujo másico de un fluido mediante el efecto Coriolis, el cual se produce cuando un fluido en movimiento pasa por tubos vibrantes y genera una deformación proporcional a su masa.
+
+Características principales:
+• Medición directa de flujo másico
+• Alta precisión y repetibilidad
+• Mide densidad y temperatura
+• Funciona con líquidos y gases
+• Bajo mantenimiento y sin partes móviles`
+            },
+            electromagnetico: {
+                title: "Medidor Electromagnético",
+                info: `● Definición y características
+¿Qué es?
+Un medidor electromagnético de flujo es un instrumento de medición industrial diseñado para determinar el caudal volumétrico de líquidos eléctricamente conductores que circulan por una tubería cerrada.
+Este medidor se caracteriza por no tener partes móviles, por no generar pérdida de presión, ofrece alta exactitud y repetibilidad y es muy usado en aplicaciones industriales exigentes.
+
+¿En qué consiste?
+Tubo de medición: por donde circula el fluido, recubierto internamente con un material aislante.
+Bobinas electromagnéticas: generan el campo magnético.
+Electrodos: captan el voltaje inducido por el paso del fluido.
+Transmisor: procesa la señal eléctrica y la convierte en una señal de flujo.
+
+1. Las bobinas crean un campo magnético perpendicular al flujo.
+2. El fluido conductor atraviesa ese campo.
+3. Se genera un voltaje proporcional a la velocidad del fluido.
+4. El transmisor traduce ese voltaje en caudal`
+            },
+            rotametro: {
+                title: "Rotámetro",
+                info: `● Definición y características
+O caudalímetro de área variable, es un instrumento cilíndrico, hecho por lo general de vidrio, de área variable, utilizado para la medición de caudal (cantidad de fluido en movimiento por una tubería cerrada por unidad de tiempo) de gases y líquidos con un salto de presión constante.
+
+Su funcionamiento está basado en el desplazamiento vertical de un flotador interno (hecho normalmente de cerámica o aluminio anodizado, de forma ovalada o esférica, con una densidad superior a la del flujo a medir) por la acción del flujo de un fluido sobre éste. Esto ocasiona que éste aumenta su área de paso y alcance una altura directamente proporcional al flujo que se desea cuantificar. Dicho flotador puede adoptar distintas posiciones para que cada flujo se mantenga en un equilibrio fuerza de fluido-fuerza gravitacional óptimo.
+
+Debido a su razonable costo, fácil instalación y práctica operación, los rotámetros se emplean en procesos de medición de flujo de gases o fluidos como aditivos, compuestos para inyección química, derivados del petróleo y agua, entre muchos otros.`
+            },
+            turbina: {
+                title: "Medidor de Turbina",
+                info: `● Definición y características
+Los medidores de turbina se usan en una gran cantidad de aplicaciones de aire acondicionado además de aplicaciones industriales.
+
+Las principales ventajas de los medidores de turbina son:
+➔ Alta precisión
+➔ Bajo costo
+➔ Facilidad de instalación incluso en tuberías presurizadas
+➔ Gran confiabilidad
+➔ Bajo mantenimiento
+
+Los medidores de flujo de turbina utilizan la energía mecánica del líquido para hacer girar un rotor en el caudal de flujo. La velocidad de rotación es directamente proporcional a la velocidad del fluido que se desplaza a través del medidor. Estos medidores se utilizan en múltiples industrias para medir de manera confiable la velocidad de una variedad de líquidos, gases y vapores.`
+            },
+            ultrasonico: {
+                title: "Medidor Ultrasónico",
+                info: `Es un instrumento de medición de flujo que utiliza ondas ultrasónicas para determinar la velocidad de un fluido y, a partir de ella, calcular su caudal. Funciona midiendo el tiempo que tardan los pulsos ultrasónicos en viajar a favor y en contra del flujo, o bien el cambio de frecuencia provocado por el movimiento del fluido.
+
+Características principales:
+● No intrusivo: no obstruye el flujo ni genera pérdida de presión.
+● Alta precisión en líquidos limpios y aplicaciones industriales.
+● Bajo mantenimiento, al no tener partes móviles.
+● Puede instalarse externamente (clamp-on) o en línea.
+● Adecuado para una amplia gama de diámetros de tubería y tipos de fluidos.`
+            },
+            vortex: {
+                title: "Medidor Vortex",
+                info: `Definición y características
+El medidor Vortex es un instrumento volumétrico que opera detectando los remolinos que se generan de forma natural cuando un fluido choca con un objeto sólido en su trayectoria. El funcionamiento se basa en que estos vórtices se producen de manera alternada tras el objeto, y la rapidez con la que aparecen está ligada directamente a la velocidad del flujo.
+
+Entre las características de este se encuentran:
+Sin piezas móviles: Su diseño no incluye componentes que se muevan, lo que reduce los problemas mecánicos.
+Alta durabilidad: Presenta un desgaste bajo en comparación con otros medidores.
+Estabilidad: Posee una baja sensibilidad a las variaciones en las condiciones del proceso.
+Versatilidad de materiales: Se encuentra disponible en: Construcción industrial, Latón, Totalmente de plástico.
+Aplicación ideal: Es óptimo para situaciones donde el uso de piezas móviles resultaría problemático.
+
+Limitaciones y Precauciones:
+El problema de los caudales bajos: La mayor debilidad de este medidor es su dificultad para medir flujos muy lentos. No es la opción adecuada si necesitas precisión en rangos de flujo mínimos.
+El factor de la viscosidad: La capacidad del medidor depende de qué tan espeso (viscoso) sea el fluido. Si el fluido es altamente viscoso, no se podrá medir. Ten en cuenta que la viscosidad cambia según la temperatura y la composición del líquido.
+
+Excepciones: Líquidos "Difíciles"
+Obstrucciones: Por lo general, no se deben usar con líquidos que tienden a endurecerse o pegarse (polimerizar).
+Diseños especiales: Existen modelos con sensores patentados que se mantienen limpios mediante un flujo constante a su alrededor.
+
+Consejos prácticos de instalación:
+Protege la electrónica del calor: En aplicaciones de alta temperatura, nunca instales el transmisor directamente sobre el medidor. El calor dañará los componentes electrónicos. Usa siempre un montaje remoto.
+¡No olvides los anillos de centrado!: Si usas un medidor tipo wafer (sin bridas), es vital usar los anillos de centrado. Muchos instaladores los dejan olvidados en la caja. Consecuencia: Si el medidor queda mal alineado entre las bridas, la medición será incorrecta.`
+            },
+            presion_dif: {
+                title: "Medidores por Presión Diferencial",
+                info: `● Definición:
+Se trata de uno de los dispositivos más comunes y confiables en la industria al momento de medir el paso de un líquido, gas o vapor a través de una tubería.
+
+● Características:
+1. Su funcionamiento se basa en el principio de bernoulli, cuando un fluido pasa a través de una restricción en la tubería, la diferencia entre la presión antes de la restricción es proporcional al cuadrado de la velocidad del flujo.
+2. Partes del medidor:
+   a. Elemento primario: Es el componente físico que genera la caída de presión (Placa de orificio, Tubo Venturi o Tobera).
+   b. Elemento secundario: Es el transmisor de presión diferencial. Convierte la señal física en una señal eléctrica (4-20 mA) o digital.
+3. Mide líquidos, gases y vapor.
+4. No tiene partes móviles, lo que reduce fallos mecánicos.
+5. Es económico, especialmente en tuberías de gran diámetro.
+6. Genera pérdida de presión permanente y requiere de tramos rectos de tubería para ser lo más preciso posible.`
+            },
+            desplazamiento: {
+                title: "Medidor de Desplazamiento Positivo",
+                info: `● Definición:
+El medidor de desplazamiento positivo (PD) son instrumentos que miden el caudal de un fluido con la técnica de atrapamiento de un volumen fijo en un recipiente, que se descarga periódicamente, esto permite calcular el caudal contando el número de parcelas discretas descargadas. Son utilizados para medir volúmenes de fluidos viscosos limpios con mucha precisión.
+
+● Características:
+- Alto grado de precisión: pueden lograr precisiones de ±0.1% a ±0.5% del valor verdadero. Son los dispositivos normales para la transferencia de custodia.
+- Autónomo del perfil de flujo: No es necesario tener secciones rectas de tubería. El flujo puede ser tanto turbulento como laminar.
+- Relación de Rango (turndown): Un rango de medición bastante extenso, normalmente de 10:1 a 100:1.
+- Comportamiento con la viscosidad: Tiene una precisión mejorada con los fluidos viscosos debido a que existe menos "deslizamiento" entre las paredes y componentes móviles.
+
+Tipos de medidor de desplazamiento positivo:
+● Disco oscilante: Es el tipo más común para uso doméstico. Consiste en un disco circular con una esfera central montada sobre un eje.
+● Pistón oscilante: Contiene un cilindro hueco que se desplaza circularmente dentro de una cámara de medición cilíndrica.
+● Pistón alternativo: Funciona de manera similar al motor de un coche, pero a la inversa. El fluido empuja uno o varios pistones.
+● Rotativos: Utilizan elementos que giran continuamente para atrapar el fluido entre los dientes o las paletas.
+● Diagrama: Consta de dos o más cámaras de medición limitadas por diafragmas flexibles (fuelles).`
+            }
+        };
+
+        const id = new URLSearchParams(window.location.search).get('id');
+        const item = data[id];
+
+        if(item) {
+            document.getElementById('content').innerHTML = `
+                <h1>${item.title}</h1>
+                <div class="img-container">
+                    <img src="imgflu/${id}.png" id="imgMain" alt="${item.title}" onerror="this.onerror=null; this.src='imgflu/${id}.jpg';">
+                </div>
+                <p>${item.info}</p>
+            `;
+        } else {
+            document.getElementById('content').innerHTML = "<h1>Instrumento no encontrado</h1>";
+        }
+    </script>
+</body>
+</html>

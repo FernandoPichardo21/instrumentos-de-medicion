@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medidores de Nivel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-light: #302b63;
+            --primary-glow: #00f2fe; /* Color cian para Nivel */
+            --text-white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-hover: rgba(255, 255, 255, 0.2);
+            --silver-accent: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at center, var(--bg-light), var(--bg-dark));
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--primary-glow);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 30px;
+            transition: 0.3s;
+            border: 1px solid var(--primary-glow);
+        }
+
+        .back-btn:hover { background: var(--primary-glow); color: var(--bg-dark); }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        main { flex: 1; padding: 40px 20px; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+        h2.section-title {
+            border-left: 5px solid var(--primary-glow);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: var(--silver-accent);
+        }
+
+        .dropdown-container {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        summary {
+            padding: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--primary-glow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+        }
+
+        summary:after {
+            content: '\f078';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            transition: transform 0.3s;
+        }
+
+        details[open] summary:after { transform: rotate(180deg); }
+
+        .dropdown-content {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .card-link {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.3s;
+        }
+
+        .card-link:hover {
+            border-color: var(--primary-glow);
+            background: var(--card-hover);
+            transform: translateY(-2px);
+        }
+
+        footer { text-align: center; padding: 25px; background: rgba(0,0,0,0.5); font-size: 0.9rem; }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Inicio</a>
+    <header>
+        <h1>Medidores de Nivel</h1>
+        <p style="opacity: 0.7;">Instrumentación para líquidos y sólidos</p>
+    </header>
+
+    <main>
+        <h2 class="section-title">Nivel de Líquidos</h2>
+        
+        <div class="dropdown-container">
+            <details>
+                <summary>Presión Hidrostática</summary>
+                <div class="dropdown-content">
+                    <a href="detalleNivel.html?id=bourdon" class="card-link">Manómetro Bourdon <i class="fa-solid fa-gauge"></i></a>
+                    <a href="detalleNivel.html?id=membrana" class="card-link">De Membrana <i class="fa-solid fa-circle"></i></a>
+                    <a href="detalleNivel.html?id=burbujeo" class="card-link">Tipo Burbujeo <i class="fa-solid fa-bubbles"></i></a>
+                </div>
+            </details>
+        </div>
+
+        <div class="dropdown-container">
+            <details>
+                <summary>Medida Directa</summary>
+                <div class="dropdown-content">
+                    <a href="detalleNivel.html?id=sonda" class="card-link">Sonda <i class="fa-solid fa-ruler-vertical"></i></a>
+                    <a href="detalleNivel.html?id=cinta_plomada" class="card-link">Cinta y Plomada <i class="fa-solid fa-tape"></i></a>
+                    <a href="detalleNivel.html?id=cristal" class="card-link">Nivel de Cristal <i class="fa-solid fa-eye"></i></a>
+                    <a href="detalleNivel.html?id=flotador" class="card-link">Flotador <i class="fa-solid fa-life-ring"></i></a>
+                </div>
+            </details>
+        </div>
+
+        <div class="dropdown-container">
+            <details>
+                <summary>Características del Líquido</summary>
+                <div class="dropdown-content">
+                    <a href="detalleNivel.html?id=resistivo" class="card-link">Resistivo <i class="fa-solid fa-bolt"></i></a>
+                    <a href="detalleNivel.html?id=conductivo" class="card-link">Conductivo <i class="fa-solid fa-bolt-lightning"></i></a>
+                    <a href="detalleNivel.html?id=capacitivo" class="card-link">Capacitivo <i class="fa-solid fa-battery-half"></i></a>
+                    <a href="detalleNivel.html?id=ultrasonico" class="card-link">Ultrasónico <i class="fa-solid fa-wave-square"></i></a>
+                    <a href="detalleNivel.html?id=radar" class="card-link">Radar <i class="fa-solid fa-rss"></i></a>
+                    <a href="detalleNivel.html?id=radiacion" class="card-link">Radiación <i class="fa-solid fa-radiation"></i></a>
+                    <a href="detalleNivel.html?id=laser" class="card-link">Láser <i class="fa-solid fa-bolt"></i></a>
+                </div>
+            </details>
+        </div>
+
+        <h2 class="section-title">Nivel de Sólidos</h2>
+        
+        <div class="dropdown-container">
+            <details>
+                <summary>Punto Fijo</summary>
+                <div class="dropdown-content">
+                    <a href="detalleNivel.html?id=diafragma_solido" class="card-link">De Diafragma <i class="fa-solid fa-circle-dot"></i></a>
+                    <a href="detalleNivel.html?id=cono" class="card-link">Cono Suspendido <i class="fa-solid fa-caret-down"></i></a>
+                    <a href="detalleNivel.html?id=varilla" class="card-link">Varilla Flexible <i class="fa-solid fa-lines-leaning"></i></a>
+                    <a href="detalleNivel.html?id=paletas" class="card-link">Paletas Rotativas <i class="fa-solid fa-fan"></i></a>
+                </div>
+            </details>
+        </div>
+
+        <div class="dropdown-container">
+            <details>
+                <summary>Medición Continua</summary>
+                <div class="dropdown-content">
+                    <a href="detalleNivel.html?id=sondeo_electro" class="card-link">Sondeo Electromagnético <i class="fa-solid fa-magnet"></i></a>
+                    <a href="detalleNivel.html?id=bascula" class="card-link">De Báscula <i class="fa-solid fa-weight-hanging"></i></a>
+                    <a href="detalleNivel.html?id=presion_dif" class="card-link">Presión Diferencial <i class="fa-solid fa-arrows-left-right"></i></a>
+                </div>
+            </details>
+        </div>
+    </main>
+
+    <footer>
+        IQF01SV-25<br>
+        Universidad Tecnológica San Juan Del Rio Querétaro
+    </footer>
+</body>
+</html>

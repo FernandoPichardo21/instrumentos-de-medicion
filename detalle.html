@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Instrumento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-light: #302b63;
+            --primary-glow: #00d2ff;
+            --text-white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-color: #f39c12;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at center, var(--bg-light), var(--bg-dark));
+            color: var(--text-white);
+        }
+
+        /* Botón volver */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--primary-glow);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 30px;
+            transition: 0.3s;
+            border: 1px solid var(--primary-glow);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-glow);
+            color: var(--bg-dark);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+        }
+
+        .info-card {
+            background: rgba(16, 20, 40, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(0, 210, 255, 0.15);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary-glow);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-glow);
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .info-section {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .info-section h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .info-section p {
+            line-height: 1.6;
+            color: #dcdde1;
+            margin-bottom: 0;
+        }
+
+        .manufacturers-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--primary-glow);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="presion.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Regresar
+    </a>
+
+    <main>
+        <div class="info-card" id="card-container">
+            <header>
+                <h1 id="ins-title">Cargando...</h1>
+            </header>
+
+            <div id="ins-img-container" style="text-align: center; margin-bottom: 20px;">
+                <img id="ins-img" src="" alt=""
+                    style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5); display: none;">
+            </div>
+
+            <div class="content-grid">
+                <div class="info-section">
+                    <h3><i class="fa-solid fa-circle-info"></i> ¿Qué es?</h3>
+                    <p id="ins-what">...</p>
+                </div>
+
+                <div class="info-section" style="border-left-color: #2ecc71;">
+                    <h3 style="color: #2ecc71;"><i class="fa-solid fa-gears"></i> Función / Funcionamiento</h3>
+                    <p id="ins-func">...</p>
+                </div>
+
+                <div class="info-section" style="border-left-color: #e74c3c;">
+                    <h3 style="color: #e74c3c;"><i class="fa-solid fa-industry"></i> Aplicación Industrial</h3>
+                    <p id="ins-ind">...</p>
+                </div>
+
+                <div class="info-section" style="border-left-color: #9b59b6;">
+                    <h3 style="color: #9b59b6;"><i class="fa-solid fa-briefcase"></i> Fabricantes</h3>
+                    <div id="ins-fab" class="manufacturers-list">...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        IQF01SV-25<br>
+        Universidad Tecnológica San Juan Del Rio Querétaro
+    </footer>
+
+    <script>
+        // BASE DE DATOS DE INFORMACIÓN (Extraída de tu archivo Word)
+        const instrumentsData = {
+            "barometro": {
+                title: "Barómetro de Cubeta",
+                what: "Es un instrumento de medición de presión atmosférica basado en el equilibrio hidrostático de una columna de mercurio, donde la base del tubo está conectada a una cubeta (cisterna) abierta a la atmósfera.",
+                func: "El tubo de vidrio se llena completamente de mercurio y se invierte dentro de una cubeta que también contiene mercurio. El espacio superior del tubo queda prácticamente al vacío. La presión atmosférica actúa sobre la superficie libre del mercurio en la cubeta y sostiene la columna dentro del tubo. La altura de la columna es proporcional a la presión atmosférica según el principio fundamental de la estática de fluidos.",
+                ind: "Meteorología, Laboratorios de física, Instituciones educativas, Calibración de instrumentos. (Instrumento patrón).",
+                fab: "Fabricantes de instrumentos meteorológicos y de laboratorio.",
+                img: "imgpres/barometro.jpg"
+            },
+            "manometro_u": {
+                title: "Manómetro de Tubo en U",
+                what: "Es un manómetro de columna de líquido formado por un tubo transparente doblado en forma de U, parcialmente lleno con un líquido manométrico (agua, mercurio, aceite).",
+                func: "Cuando se aplica presión en una de las ramas (o presiones distintas en cada rama), el líquido se desplaza hasta alcanzar un nuevo equilibrio. La diferencia de alturas entre las columnas es proporcional a la diferencia de presión, según la ecuación hidrostática.",
+                ind: "Laboratorios mecánica de fluidos, HVAC, Calibración, Industria química.",
+                fab: "Dwyer Instruments, Meriam Process Technologies, United Instruments.",
+                img: "imgpres/u.jpg"
+            },
+            "manometro_inclinado": {
+                title: "Manómetro de Tubo Inclinado",
+                what: "Un manómetro de tubo inclinado es un tipo de manómetro de columna de líquido en el que una de las ramas del tubo está dispuesta en un ángulo con respecto a la horizontal para aumentar la longitud de lectura por unidad de altura de líquido, lo que mejora la sensibilidad y resolución para presiones pequeñas.",
+                func: "Consiste en un tubo lleno de un líquido manométrico (como agua, mercurio o alcohol) donde la diferencia de presión entre dos puntos hace que el líquido se desplace a lo largo del tubo inclinado. La inclinación amplía la distancia recorrida por una misma diferencia de presión, permitiendo mediciones más precisas y sensibles que un manómetro vertical simple.",
+                ind: "Laboratorios, HVAC (control de pequeños diferenciales), Control de procesos de gas.",
+                fab: "Dwyer Instruments, Cole-Parmer, KIMO.",
+                img: "imgpres/mantuvo.jpg"
+            },
+            "manometro_toro": {
+                title: "Manómetro de Toro Pendular",
+                what: "El manómetro de toro pendular es un manómetro de columna de líquido en el que el tubo tiene forma toroidal (anillo o toro) y está parcialmente lleno de un líquido pesado (como mercurio). La presión diferencial hace que el líquido se desplace dentro del toro y el conjunto se incline como un péndulo, dando una indicación proporcional a la presión.",
+                func: "Cuando existe una diferencia de presión entre dos puntos conectados al manómetro, el líquido dentro del toro se desplaza y el desequilibrio hace que la sección toroidal se incline. El ángulo de inclinación (o desplazamiento del líquido) se correlaciona con la magnitud de la presión diferencial.",
+                ind: "Laboratorios de investigación, Medición de presiones diferenciales moderadas, Educación.",
+                fab: "Proveedores de instrumentos de laboratorio y calibración.",
+            },
+            "manometro_campana": {
+                title: "Manómetro de Campana",
+                what: "Es un instrumento de medición de presión hidrostática que utiliza una campana invertida sumergida en un líquido sellante (generalmente aceite o mercurio). Se basa en el principio de equilibrio de fuerzas entre la presión del fluido y el peso de la campana o la fuerza de un resorte.",
+                func: "Su función principal es la medición de presiones muy bajas, presiones de vacío o presiones diferenciales. Cuando la presión se aplica en el interior de la campana, esta se desplaza verticalmente. El movimiento es proporcional a la presión diferencial ΔP según la relación: (F = ΔP⋅ A) Donde A es el área transversal de la campana. Este desplazamiento se transmite mecánicamente a una escala graduada.",
+                ind: "Laboratorios de metrología, Plantas de vidrio, Hornos industriales, HVAC.",
+                fab: "Meriam Process Technologies, Dwyer Instruments, Ashcroft.",
+                img: "imgpres/campana.jpg"
+            },
+            "bourdon": {
+                title: "Tubo de Bourdon",
+                what: "Es el elemento elástico más común para medir presión. Consiste en un tubo de sección elíptica o aplanada, conformadoen forma de 'C'. Un extremo está sellado y libre para moverse, mientras que el otro está fijo a la entrada de presión.",
+                func: "Al aumentar la presión interna, el tubo tiende a enderezarse. Este movimiento mueve una aguja mediante engranajes.",
+                ind: "Estándar en química, petroquímica, farmacéutica y generación de energía.",
+                fab: "WIKA, Ashcroft, Emerson (Rosemount), Winters Instruments.",
+                img: "imgpres/tubov.jpg"
+            },
+            "espiral": {
+                title: "Elemento en Espiral",
+                what: "Variante del Tubo Bourdon enrollado sobre sí mismo en un plano (como un muelle de reloj).",
+                func: "Su función es proporcionar un mayor desplazamiento del extremo libre en comparación con el tubo en 'C', sin aumentar el diámetro del instrumento. Al tener una mayor longitud de tubo, la sensibilidad aumenta, permitiendo accionar directamente plumillas de registro o transmisores neumáticos/eléctricos sin necesidad de amplificación mecánica compleja.",
+                ind: "Registradores gráficos en industria papelera, tratamiento de aguas.",
+                fab: "ABB, Honeywell, Foxboro.",
+                img: "imgpres/espiral.jpg"
+            },
+            "helicoidal": {
+                title: "Elemento Helicoidal",
+                what: "Consiste en un tubo de Bourdon enrollado en forma de hélice (varias vueltas siguiendo un eje longitudinal). Es un diseño compacto que permite alojar una gran longitud de tubo en un espacio reducido.",
+                func: "Se utiliza para rangos de presión muy elevados (hasta 7000 bar o más). La configuración helicoidal distribuye el esfuerzo mecánico y proporciona un par de torsión elevado en el extremo libre, lo que garantiza una gran estabilidad y resistencia a las vibraciones. El ángulo de rotación θ es la variable de salida principal.",
+                ind: "Oil & Gas, Hidráulica de alta presión, Aplicaciones submarinas.",
+                fab: "Marsh Bellofram, WIKA, AMETEK.",
+                img: "imgpres/heli.jpg"
+            },
+            "diafragma": {
+                title: "Diafragma",
+                what: "Los elementos de diafragma están hechos de discos metálicos circulares o elementos flexibles como caucho, plástico o cuero. El material del que está hecho el diafragma depende de si aprovecha la naturaleza elástica del material, o se opone a otro elemento (como un resorte). Los diafragmas hechos de discos metálicos utilizan características elásticas, mientras que los fabricados con elementos flexibles están opuestos por otro elemento elástico.",
+                func: "Convierte la presión en un desplazamiento mecánico que puede transformarse en señal eléctrica o movimiento de aguja.",
+                ind: "Química, Farmacéutica, Alimentos, Transmisores de presión diferencial.",
+                fab: "PCI Instruments, Tempsens, Cole-Parmer.",
+                img: "imgpres/diaf.png"
+            },
+            "fuelle": {
+                title: "Fuelle",
+                what: "Un tubo metálico con pliegues, que se expande o contrae axialmente cuando cambia la presión.",
+                func: "La presión que se necesita medir se aplica a un lado del fuelle (ya sea dentro o fuera) mientras que la presión atmosférica está en el lado opuesto. La presión absoluta se puede medir evacuando el espacio exterior o interior del fuelle y luego midiendo la presión en el lado opuesto. Los fuelles solo se pueden conectar a un interruptor de encendido/apagado o potentiometer y se utilizan a bajas presiones",
+                ind: "Procesos químicos, Farmacéutica, HVAC, Aeronáutica.",
+                fab: "AMETEK FMH Aerospace, MS Bellows, MACOGA.",
+                img: "imgpres/fue.jpg"
+            },
+            "absoluta": {
+                title: "Presión Absoluta",
+                what: "Presión absoluta - presión atmosférica más presión manométrica.",
+                func: "Cálculos termodinámicos, control de vacío crítico, evitar errores por cambios atmosféricos.",
+                ind: "Química, Alimentos, Aeroespacial, HVAC.",
+                fab: "WIKA México, Endress+Hauser, Emerson.",
+                img: "imgpres/abs.jpg"
+            },
+            "sello": {
+                title: "Sello Volumétrico",
+                what: "Un sello volumétrico es un dispositivo que se instala entre un instrumento de presión (manómetro, transmisor, presostato) y el proceso, para aislar el fluido del proceso del sensor. En lugar de que el fluido real entre al instrumento, la presión se transmite a través de un diafragma flexible un líquido de llenado interno (aceite, silicona, glicerina).",
+                func: "Protege el instrumento de fluidos corrosivos, viscosos o sanitarios transmitiendo la presión vía hidráulica.",
+                ind: "Química (ácidos), Alimentaria (sanitaria), Farmacéutica, Petrolera (lodos).",
+                fab: "WIKA, Rosemount, Endress+Hauser, Ashcroft.",
+                img: "imgpres/sello.jpg"
+            },
+            "resistivos": {
+                title: "Instrumentos Resistivos",
+                what: "Son instrumentos que miden la presión a partir de un cambio en la resistencia eléctrica de un material cuando se deforma.",
+                func: "La deformación de una membrana cambia la resistencia, generando una señal eléctrica.",
+                ind: "Procesos industriales, Médica, Automotriz.",
+                fab: "WIKA, Honeywell, Baumer, Danfoss.",
+                img: "imgpres/resis.jpg"
+            },
+            "magneticos": {
+                title: "Instrumentos Magnéticos",
+                what: "Instrumentos que miden presión utilizando campos magnéticos, generalmente mediante imanes y sensores magnéticos (como efecto Hall).",
+                func: "Presión mueve un imán, el sensor detecta el cambio de campo sin contacto mecánico directo.",
+                ind: "Ambientes agresivos, Sistemas sellados.",
+                fab: "Honeywell, TE Connectivity, Sensata, ABB.",
+                img: "imgpres/mag.jpg"
+            },
+            "inductivos": {
+                title: "Instrumentos Inductivos",
+                what: "Son instrumentos que miden presión a partir de cambios en la inductancia de una bobina.",
+                func: "La presión mueve una membrana que desplaza un núcleo ferromagnético, el desplazamiento cambia la inductancia de una o varias bobinas, esa variación se convierte en señal eléctrica",
+                ind: "Alta precisión, Automatización.",
+                fab: "Emerson, Endress+Hauser, ABB, Siemens.",
+                img: "imgpres/induc.jpg"
+            },
+            "reluctancia": {
+                title: "Reluctancia Variable",
+                what: "Instrumentos que miden presión detectando cambios en la reluctancia magnética de un circuito magnético.",
+                func: "La presión deforma un elemento mecánico, esto modifica el camino del flujo magnético, lo que cambia la reluctancia del circuito, el cambio se detecta como una variación eléctrica proporcional a la presión.",
+                ind: "Control de alta resolución, Instrumentación especializada.",
+                fab: "ABB, Emerson, Honeywell.",
+                img: "imgpres/relu.jpg"
+            },
+            "capacitivos": {
+                title: "Sensores Capacitivos",
+                what: "Es un instrumento de presión capacitivo que basa su funcionamiento en la variación de la capacitancia eléctrica entre dos electrodos, uno fijo y otro móvil (generalmente un diafragma). Cuando la presión actúa sobre el diafragma, este se deforma, modificando la distancia entre las placas y, por lo tanto, el valor de la capacitancia, el cual es convertido en una señal eléctrica proporcional a la presión aplicada.",
+                func: "Su función es medir presión absoluta, manométrica, diferencial o vacío, especialmente en rangos de presión baja, con alta sensibilidad y precisión. Debido a su principio de operación, permite detectar pequeños cambios de presión que otros sensores no pueden medir con la misma exactitud, pudiendo integrarse directamente a transmisores electrónicos sin requerir amplificación mecánica adicional.",
+                ind: "Semiconductores, Farmacéutica, Laboratorios, HVAC.",
+                fab: "Emerson (Rosemount), Endress+Hauser, Yokogawa.",
+                img: "imgpres/capa.png"
+            },
+            "galgas": {
+                title: "Galgas Extensiométricas",
+                what: "Es un instrumento de medición de presión basado en galgas extensiométricas, las cuales son resistencias eléctricas adheridas o integradas a un elemento elástico (generalmente un diafragma o tubo metálico). Cuando la presión actúa sobre dicho elemento, este se deforma ligeramente, provocando un cambio en la resistencia eléctrica de las galgas, el cual es convertido en una señal proporcional a la presión aplicada.",
+                func: "Su función es medir presión manométrica, absoluta o diferencial en rangos medios y altos, transformando la deformación mecánica producida por la presión en una señal eléctrica utilizable por sistemas de control. Gracias a su robustez y buena respuesta dinámica, pueden accionar directamente transmisores eléctricos, sistemas de adquisición de datos o lazos de control sin requerir mecanismos de amplificación mecánica complejos.",
+                ind: "Petrolera, Hidráulica, Automotriz, Generación de energía.",
+                fab: "WIKA, GE Druck, Vega.",
+                img: "imgpres/gal.png"
+            },
+            "galgas_cem": {
+                title: "Galgas Cementadas",
+                what: "Es un instrumento de presión que emplea galgas extensiométricas cementadas, es decir, galgas resistivas adhesivas fijadas mediante cementos especiales (epóxicos o cerámicos) sobre un elemento elástico, generalmente un diafragma metálico. Cuando la presión actúa sobre el diafragma, este se deforma y transmite dicha deformación a las galgas, produciendo una variación en su resistencia eléctrica proporcional a la presión aplicada.",
+                func: "Su función es medir presión manométrica, absoluta o diferencial convirtiendo la deformación mecánica en una señal eléctrica estable y confiable. Gracias a su diseño, permite su integración directa en transmisores electrónicos de presión, utilizados en sistemas de control y monitoreo industrial, sin requerir mecanismos de amplificación mecánica complejos, ofreciendo una buena relación entre costo, precisión y robustez.",
+                ind: "Hidráulica, Compresores, Manufactura general.",
+                fab: "WIKA, OMEGA, HBM.",
+                img: "imgpres/galcem.jpg"
+            },
+            "galgas_sin": {
+                title: "Galgas Sin Cementar",
+                what: "Es un instrumento de presión que emplea galgas extensiométricas sin cementar, en las cuales los elementos sensibles no se encuentran adheridos mediante adhesivos al elemento elástico, sino que están integrados mecánicamente dentro del sensor. La deformación producida por la presión se transmite directamente a la galga a través de sujeciones mecánicas, reduciendo errores por envejecimiento, temperatura y fatiga del adhesivo.",
+                func: "Su función es medir presión manométrica, absoluta o diferencial con alta precisión y estabilidad a largo plazo, incluso en condiciones severas de operación. Este tipo de galgas permite obtener señales eléctricas muy estables, siendo especialmente adecuadas para instrumentación crítica, sistemas de calibración y aplicaciones donde se requiere alta confiabilidad sin necesidad de recalibraciones frecuentes.",
+                ind: "Nuclear, Aeroespacial, Metrología de referencia.",
+                fab: "HBM, Kulite, GE Druck.",
+                img: "imgpres/galsin.jpg"
+            },
+            "piezoresistivos": {
+                title: "Sensores Piezoresistivos",
+                what: "Son sensores cuya resistencia eléctrica cambia al deformarse por la aplicación de fuerza o presión.",
+                func: "Permiten medir presión, fuerza, peso y deformación con alta sensibilidad. ",
+                ind: "Industrial, médica, automotriz, aeroespacial y electrónica. ",
+                fab: "Honeywell, Bosch Sensortec, STMicroelectronics, NXP, TE Connectivity.",
+                img: "imgpres/piezo.jpg"
+            },
+            "silicio": {
+                title: "Silicio Difundido",
+                what: "Sensores basados en silicio semiconductor con resistencias piezoresistivas difundidas en un diafragma.",
+                func: "Medición precisa de presión absoluta, manométrica y diferencial.",
+                ind: "Automotriz, petrolera, médica, instrumentación y procesos industriales. ",
+                fab: "Honeywell, Infineon, TE Connectivity.",
+                img: "imgpres/silic.jpg"
+            },
+            "extensometricos": {
+                title: "Extensométricos",
+                what: "Dispositivos metálicos que cambian su resistencia eléctrica al deformarse mecánicamente.",
+                func: "Medición de deformaciones, esfuerzos, tensión y fuerza.",
+                ind: "Ingeniería civil, Pruebas de materiales.",
+                fab: "ishay, HBK, Omega Engineering, Kyowa, TE Connectivity.",
+                img: "imgpres/exten.png"
+            },
+            "piezoelectricos": {
+                title: "Piezoeléctricos",
+                what: "Son dispositivos que utilizan el efecto piezoeléctrico, propiedad física mediante la cual ciertos materiales (como cuarzo, cerámicas y cristales) generan una señal eléctrica cuando se someten a una fuerza mecánica.",
+                func: "Se emplean para medir presión dinámica, vibraciones, aceleración e impactos. No son adecuados para medir presiones estáticas prolongadas.",
+                ind: "Automotriz, aeroespacial, médica, industrial, electrónica y acústica. ",
+                fab: "PCB Piezotronics, Kistler Group, Murata, TE Connectivity, Bosch",
+                img: "imgpres/piele.jpg"
+            },
+            "mcleod": {
+                title: "Medidor McLeod",
+                what: "Es un instrumento de vidrio diseñado para medir presiones de vacío profundo (vacío absoluto). Se considera un patrón primario, lo que significa que su lectura se basa en magnitudes físicas fundamentales y no requiere de otro medidor para ser calibrado. Utiliza una columna de mercurio para atrapar y comprimir un volumen conocido de gas.",
+                func: "Su función es la medición de vacío mediante la aplicación de la Ley de Boyle-Mariotte (P1 • V1 = P2 • V2). Al comprimir un volumen grande de gas a baja presión (P1) en un capilar muy pequeño, la presión aumenta lo suficiente como para ser medida por la diferencia de altura (h) del mercurio. La presión de vacío se calcula con la fórmula: P = a • h² / V Dónde a es la sección del capilar y V el volumen de la ampolleta de vidrio.",
+                ind: " Laboratorios de metrología, centros de investigación científica y empresas de calibración de instrumentos. No se usa en procesos continuos por ser manual y contener mercurio",
+                fab: "GNB Corporation, Welch Vacuum, y cristalerías científicas especializadas como Ace Glass",
+                img: "imgpres/mc.jpg"
+            },
+            "termopar_vac": {
+                title: "Termopar",
+                what: "Es un sensor de vacío económico y robusto que combina un filamento calefactor y un termopar (una unión de dos metales distintos que genera milivoltios según la temperatura). Ambos están encerrados en una cápsula metálica o de vidrio conectada al sistema de vacío.",
+                func: "Funciona midiendo la temperatura de 'equilibrio' del filamento. Se aplica una corriente constante al filamento para calentarlo. Si el vacío es pobre (mucha presión), hay muchas moléculas que roban calor al filamento; éste se enfría y el termopar genera un voltaje bajo. Si el vacío es alto (poca presión), hay pocas moléculas para llevarse el calor; el filamento se calienta y el termopar genera un voltaje alto. La relación es: V out ∝ T filamento ∝ P/1 Tipo ",
+                ind: "Vacío industrial 'sucio', Hornos, Refrigeración.",
+                fab: "Teledyne Hastings, Agilent, Kurt J. Lesker.",
+                img: "imgpres/termopar.jpg"
+            },
+            "pirani": {
+                title: "Medidor Pirani",
+                what: "Es un sensor electrónico de vacío que mide la presión a partir de la conductividad térmica del gas, utilizando un filamento calentado eléctricamente.",
+                func: "Para vacío medio/bajo, controlar procesos donde la presión influye en la transferencia de calor, supervisar sistemas de bombeo de vacío",
+                ind: "Farmaceutica, Semiconductores, Metalurgia.",
+                fab: "INFICON, Leybold, Edwards, Pfeiffer Vacuum, MKS Instruments",
+                img: "imgpres/pira.png"
+            },
+            "bimetalico": {
+                title: "Vacío Bimetálico",
+                what: "Medir la presión en sistemas de vacío bajo,	detectar cambios de presión a partir de la transferencia de calor del gas, proporcionar una indicación indirecta del nivel de vacío",
+                func: "Indicación mecánica simple y robusta de vacío.",
+                ind: "HVAC, Envasado basico, laboratorios de análisis básicos",
+                fab: "Leybold, Pfeiffer, Duniway Stockroom, Teledyne Hastings",
+                img: "imgpres/biom.png"
+            },
+            "filamento_caliente": {
+                title: "Ionización (Filamento Caliente)",
+                what: "Es un instrumento de medición de alto vacío que utiliza un filamento caliente para emitir electrones que ionizan las moléculas del gas presente",
+                func: "Medir presiones extremadamente bajas, generar iones mediante impacto electrónico, relacionar la corriente iónica con la presión del sistema",
+                ind: "Industria de semiconductores, investigación científica avanzada, industria aeroespacial, Aaceleradores de partículas, procesos de recubrimientos al vacío",
+                fab: "Varian (Agilent Technologies), Leybold, Pfeiffer Vacuum, INFICON, MKS Instruments",
+                img: "imgpres/filc.png"
+            },
+            "catodo_frio": {
+                title: "Ionización (Cátodo Frío)",
+                what: "Es un medidor de alto vacío que no utiliza filamento caliente, sino que ioniza el gas mediante campos eléctricos y magnéticos.",
+                func: "Alto vacío, más robusto ante irrupciones de aire que el filamento caliente.",
+                ind: "Industria electrónica, industria de semiconductores, investigación científica, sistemas de vacío de alta confiabilidad",
+                fab: "Pfeiffer, Leybold, Balzers, INFICON",
+                img: "imgpres/filf.png"
+            }
+        };
+
+        // LÓGICA PARA CARGAR EL CONTENIDO
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Obtener el ID de la URL (ej: detalle.html?id=barometro)
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            // 2. Buscar datos
+            const data = instrumentsData[id];
+
+            // 3. Rellenar el HTML
+            if (data) {
+                document.getElementById('ins-title').innerText = data.title;
+                document.getElementById('ins-what').innerText = data.what;
+                document.getElementById('ins-func').innerText = data.func;
+                document.getElementById('ins-ind').innerText = data.ind;
+                document.getElementById('ins-title').innerText = data.title;
+                // Lógica para la imagen
+                const imgElement = document.getElementById('ins-img');
+                if (data.img) {
+                    imgElement.src = data.img;
+                    imgElement.alt = data.title;
+                    imgElement.style.display = 'inline-block'; // Muestra la imagen si existe
+                }
+
+                // Crear etiquetas para fabricantes
+                const fabContainer = document.getElementById('ins-fab');
+                const fabs = data.fab.split(',').map(f => f.trim());
+                fabs.forEach(fab => {
+                    const span = document.createElement('span');
+                    span.className = 'badge';
+                    span.innerText = fab;
+                    fabContainer.appendChild(span);
+                });
+            } else {
+                document.getElementById('ins-title').innerText = "Instrumento no encontrado";
+                document.getElementById('ins-what').innerText = "Selecciona un instrumento desde el menú principal.";
+                document.querySelector('.content-grid').style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

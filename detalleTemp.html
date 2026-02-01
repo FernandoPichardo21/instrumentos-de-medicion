@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Instrumento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-light: #302b63;
+            --primary-glow: #ff4b2b;
+            --text-white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: radial-gradient(circle at center, var(--bg-light), var(--bg-dark));
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 100px auto 50px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--primary-glow);
+            padding: 10px 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+            border: 1px solid var(--primary-glow);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .back-btn:hover { background: var(--primary-glow); color: white; }
+
+        h1 { color: var(--primary-glow); border-bottom: 2px solid var(--primary-glow); padding-bottom: 10px; }
+        h3 { color: #ff9a8b; margin-top: 25px; display: flex; align-items: center; gap: 10px; }
+        p, li { line-height: 1.6; opacity: 0.9; }
+        ul { padding-left: 20px; }
+        .img-placeholder {
+            width: 100%;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="temperatura.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+
+    <div class="container" id="content">
+        </div>
+
+    <script>
+        const data = {
+            vidrio: {
+                title: "Termómetro de Vidrio",
+                image: "imgtemp/vidrio.png",
+                desc: "Es el termómetro clásico (clínico o de laboratorio). Consiste en un tubo de vidrio sellado que contiene un líquido (mercurio o alcohol). Sirve para medir temperatura de forma directa y visual.",
+                how: "El líquido se dilata cuando aumenta la temperatura, subiendo por el capilar. La escala grabada indica el valor.",
+                industries: ["Laboratorios químicos", "Farmacéutica", "Alimentos y bebidas", "Educación"],
+                manufacturers: "Fisher Scientific, VWR, Brannan, H-B Instrument."
+            },
+            bulbo_capilar: {
+                title: "Elementos de Bulbo y Capilar",
+                image: "imgtemp/capilar.png",
+                desc: "Sistemas remotos formados por un bulbo (sensor), capilar y elemento de medición. Miden temperatura en lugares inaccesibles.",
+                how: "El bulbo contiene un fluido que se expande al calentarse, transmitiendo presión por el capilar para mover el indicador.",
+                industries: ["Refrigeración industrial", "Petroquímica", "Plantas de energía", "Hornos"],
+                manufacturers: "WIKA, Danfoss, Honeywell, Schneider Electric."
+            },
+            actuados_liquido: {
+                title: "Termómetros Actuados por Líquido",
+                image: "imgtemp/actliq.png",
+                desc: "Basados en la expansión de un líquido para medir y controlar temperatura (abrir/cerrar válvulas).",
+                how: "La dilatación genera un desplazamiento mecánico que acciona una aguja, interruptor o válvula.",
+                industries: ["Calefacción", "Refrigeración", "Equipos domésticos", "Tanques industriales"],
+                manufacturers: "Danfoss, Honeywell, Siemens, Emerson."
+            },
+            piro_radiacion: {
+                title: "Pirómetro de Radiación",
+                image: "imgtemp/pirorad.jpg",
+                desc: "Mide la temperatura sin contacto físico basándose en la radiación térmica emitida por el objeto.",
+                how: "Captan la radiación mediante detectores térmicos (termopilas) y la convierten en señal eléctrica.",
+                industries: ["Fundiciones", "Cerámica", "Hornos industriales", "Metalurgia"],
+                manufacturers: "AMETEK Land, Pyrometer Instrument Co., Pyrosens."
+            },
+            piro_infrarrojo: {
+                title: "Pirómetro Infrarrojo",
+                image: "imgtemp/piroinfra.jpg",
+                desc: "Subtipo que detecta radiación invisible al ojo para estimar la temperatura sin contacto.",
+                how: "Una lente enfoca la radiación infrarroja sobre un detector que genera una señal proporcional.",
+                industries: ["Mantenimiento predictivo", "Piezas en movimiento", "Inducción", "Diagnóstico rápido"],
+                manufacturers: "AMETEK Land, Mesurex, HEITRONICS, Fluke."
+            },
+            piro_fotoelectrico: {
+                title: "Pirómetro Fotoeléctrico",
+                image: "imgtemp/pirofoto.jpg",
+                desc: "Usa semiconductores que liberan cargas eléctricas al recibir radiación infrarroja.",
+                how: "Materiales como InSb o Si generan señales eléctricas proporcionales a la radiación recibida.",
+                industries: ["Temperaturas bajas/moderadas", "Investigación", "Bandas espectrales específicas"],
+                manufacturers: "Integrado en equipos de AMETEK Land, Tempsens."
+            },
+            piro_dos_colores: {
+                title: "Pirómetro de Dos Colores",
+                image: "imgtemp/pirocolor.jpg",
+                desc: "Compara la radiación en dos longitudes de onda diferentes para reducir errores de emisividad.",
+                how: "La relación de intensidad entre dos bandas permite calcular la temperatura ignorando polvo o humo.",
+                industries: ["Altos hornos", "Fundiciones", "Ambientes con vapor o humo", "Soldadura"],
+                manufacturers: "Sensortherm, Advanced Energy, KELLER ITS."
+            },
+            actuados_vapor: {
+                title: "Termómetros Actuados por Vapor",
+                image: "imgtemp/actvapor.png",
+                desc: "Instrumentos basados en la presión de vapor saturado de un líquido volátil.",
+                how: "Al subir la temperatura, aumenta la presión de vapor. El sistema usa escalas no uniformes.",
+                industries: ["Industria Química", "Destilación", "Calderas", "Manufactura de Plásticos"],
+                manufacturers: "Dwyer Instruments, Omega Engineering, REOTEMP."
+            },
+            actuados_gas: {
+                title: "Termómetros Actuados por Gas",
+                image: "imgtemp/actgas.png",
+                desc: "Miden la temperatura a través de la expansión de un gas dentro de un volumen constante.",
+                how: "La presión aumenta proporcionalmente con la temperatura (escala lineal). Requiere compensación ambiental.",
+                industries: ["Química", "Petroquímica", "Farmacéutica", "Laboratorios"],
+                manufacturers: "WIKA, Ashcroft (Weksler), Leyro Instruments."
+            },
+            actuados_mercurio: {
+                title: "Termómetros Actuados por Mercurio",
+                image: "imgtemp/actmerc.png",
+                desc: "Dispositivos industriales con bulbo de mercurio. (En desuso por normativas ambientales).",
+                how: "El mercurio se expande linealmente por el capilar indicando el valor en una escala calibrada.",
+                industries: ["Plantas de cloro", "Sosa Cáustica", "Alimentaria", "Antiguos laboratorios"],
+                manufacturers: "Taylor, Armatherm. *Nota: Eliminación progresiva mundial."
+            },
+            platino: {
+                title: "RTD de Platino (PTR)",
+                image: "imgtemp/platino.jpg",
+                desc: "Sensor de alta precisión basado en la resistencia eléctrica del platino.",
+                how: "La resistencia cambia de forma lineal y predecible de -200°C a 1200°C.",
+                industries: ["Aeroespacial", "Petroquímica", "Metrología", "Automotriz"],
+                manufacturers: "Klasmeier, JUMO Process Control."
+            },
+            cobre: {
+                title: "RTD de Cobre",
+                image: "imgtemp/cobre.jpg",
+                desc: "Sensor de bajo costo con excelente linealidad para rangos medios.",
+                how: "Los átomos vibran dificultando el paso de electrones, aumentando la resistencia de forma lineal.",
+                industries: ["Automatización de edificios", "Refrigeración", "Bajo costo industrial"],
+                manufacturers: "Omega Engineering, WIKA."
+            },
+            niquel: {
+                title: "RTD de Níquel",
+                image: "imgtemp/niquel.jpg",
+                desc: "Alternativa económica al platino para rangos específicos de temperatura.",
+                how: "Opera típicamente de -60°C a 180°C con un cambio de resistencia predecible.",
+                industries: ["HVAC", "Electrodomésticos", "Automotriz"],
+                manufacturers: "Honeywell, OMEGA."
+            },
+            niquel_hierro: {
+                title: "RTD de Níquel-Hierro",
+                image: "imgtemp/nh.jpg",
+                desc: "Sensor de alta sensibilidad y bajo costo para procesos donde la precisión absoluta no es crítica.",
+                how: "Tiene un coeficiente de temperatura positivo alto (80°C a 260°C).",
+                industries: ["Automotriz", "Maquinaria", "Procesos alimenticios"],
+                manufacturers: "Auxitrol Weston."
+            },
+            piro_radiacion_total: {
+                title: "Pirómetro de Radiación Total",
+                image: "imgtemp/prt.png",
+                desc: "Mide la intensidad total del calor irradiado concentrando los rayos en un termopar.",
+                how: "Se basa en la ley de Stefan-Boltzmann. Usa lentes para enfocar la energía en una unión caliente.",
+                industries: ["Siderúrgica", "Vidrio", "Cementeras", "Vapores de hornos"],
+                manufacturers: "Raytek, Optris GmbH, Fluke, Omega."
+            },
+            ultrasonicos: {
+                title: "Termómetros Ultrasónicos",
+                image: "imgtemp/ultrasonico.png",
+                desc: "Medición indirecta mediante la velocidad de propagación de ondas ultrasónicas.",
+                how: "La velocidad del sonido varía con la temperatura del medio (líquido, gas o sólido).",
+                industries: ["Sistemas cerrados", "Generación eléctrica", "Investigación", "Fluidos extremos"],
+                manufacturers: "Siemens, ABB, Emerson, Honeywell."
+            },
+            cuarzo: {
+                title: "Termómetros de Cristal de Cuarzo",
+                image: "imgtemp/cuarzo.png",
+                desc: "Sensores de altísima precisión basados en la frecuencia de oscilación de un cristal.",
+                how: "Mide la variación de frecuencia de un oscilador de cuarzo en un rango de -80°C a 250°C.",
+                industries: ["Metrología", "Semiconductores", "Farmacéutica", "Laboratorios"],
+                manufacturers: "Microchip Technology, Texas Instruments, Seiko."
+            },
+            tipo_k: {
+                title: "Termopar Tipo K (Cromel-Alumel)",
+                image: "imgtemp/tipok.png.",
+                desc: "El más versátil y utilizado en la industria.",
+                how: "Resiste bien ambientes oxidantes y genera una señal confiable.",
+                industries: ["Metalurgia", "Hornos", "Química", "Automotriz"],
+                manufacturers: "Omega, Fluke, Endress+Hauser."
+            },
+            tipo_j: {
+                title: "Termopar Tipo J (Hierro-Constantán)",
+                image: "imgtemp/tipoj.png",
+                desc: "Económico para procesos industriales sencillos.",
+                how: "Genera buena señal, pero el hierro se oxida fácilmente en altas temperaturas.",
+                industries: ["Hornos", "Plásticos", "Equipos antiguos"],
+                manufacturers: "Siemens, WIKA."
+            },
+            tipo_t: {
+                title: "Termopar Tipo T (Cobre-Constantán)",
+                image: "imgtemp/tipot.png",
+                desc: "Ideal para temperaturas criogénicas y muy bajas.",
+                how: "Muy estable y confiable en condiciones de frío extremo.",
+                industries: ["Criogenia", "Refrigeración", "Alimentaria"],
+                manufacturers: "Yokogawa, Honeywell, Omega."
+            },
+            tipo_e: {
+                title: "Termopar Tipo E (Cromel-Constantán)",
+                image: "imgtemp/tipoe.png",
+                desc: "Alta sensibilidad para temperaturas bajas y medias.",
+                how: "Genera el voltaje más alto por grado, facilitando mediciones precisas.",
+                industries: ["Investigación", "Laboratorios", "Procesos de alta exactitud"],
+                manufacturers: "Omega, WIKA."
+            },
+            tipo_r: {
+                title: "Termopar Tipo R (Platino-Rodio 13%)",
+                image: "imgtemp/tipor.png",
+                desc: "Para temperaturas muy altas con gran estabilidad.",
+                how: "Materiales nobles que resisten la oxidación a calor extremo.",
+                industries: ["Vidrio", "Fundiciones", "Hornos de alta temperatura"],
+                manufacturers: "Heraeus, LumaSense."
+            },
+            tipo_s: {
+                title: "Termopar Tipo S (Platino-Rodio 10%)",
+                image: "imgtemp/tiposs.png.",
+                desc: "Estándar para calibración y alta temperatura.",
+                how: "Similar al R, muy común en laboratorios de referencia.",
+                industries: ["Calibración", "Investigación", "Procesos controlados"],
+                manufacturers: "Heraeus, WIKA."
+            },
+            tipo_b: {
+                title: "Termopar Tipo B (Platino-Rodio)",
+                image: "imgtemp/tipob.png",
+                desc: "Para temperaturas extremadamente altas (hasta 1800°C).",
+                how: "Mayor contenido de rodio. No funciona bien por debajo de 50°C.",
+                industries: ["Acerías", "Cerámica avanzada", "Fusión"],
+                manufacturers: "LumaSense, Omega."
+            },
+            tipo_n: {
+                title: "Termopar Tipo N (Nicrosil-Nisil)",
+                image: "imgtemp/tipon.png",
+                desc: "Evolución del Tipo K para ambientes severos.",
+                how: "Resiste mejor el envejecimiento térmico y la oxidación.",
+                industries: ["Plantas de energía", "Petroquímica"],
+                manufacturers: "Watlow, Endress+Hauser."
+            },
+            superficie: {
+                title: "Termopar de Superficie (Skin Point)",
+                image: "imgtemp/tsuper.png",
+                desc: "Diseñado para medir la temperatura exterior de un objeto por contacto.",
+                how: "El sensor se adhiere o presiona contra la superficie (tubería, motor).",
+                industries: ["Motores", "Electrónica", "Medicina (piel)"],
+                manufacturers: "Testo, Fluke, Omega."
+            },
+            piro_optico: {
+                title: "Pirómetro Óptico de Desaparición",
+                image: "imgtemp/piroptico.png",
+                desc: "Medición visual de temperaturas muy altas sin contacto.",
+                how: "Se ajusta la corriente de un filamento hasta que su color coincide con el objeto y 'desaparece'.",
+                industries: ["Metal fundido", "Hornos de vidrio", "Siderurgia"],
+                manufacturers: "Land Instruments, Raytek."
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const item = data[id];
+
+        if (item) {
+            document.getElementById('content').innerHTML = `
+            <h1>${item.title}</h1>
+    
+                <div class="main-image-container" style="text-align: center; margin-bottom: 20px;"">
+                    <img src="${item.image}" alt="${item.title}" style="width:50%; border-radius:15px; margin: 20px 0; border: 1px solid var(--primary-glow);">
+                </div>
+    
+                <h3><i class="fa-solid fa-circle-question"></i> ¿Qué es y para qué sirve?</h3>
+                <p>${item.desc}</p>
+                
+                <h3><i class="fa-solid fa-gears"></i> ¿Cómo funciona?</h3>
+                <p>${item.how}</p>
+                
+                <h3><i class="fa-solid fa-industry"></i> ¿En qué industrias se usa?</h3>
+                <ul>${item.industries.map(i => `<li>${i}</li>`).join('')}</ul>
+                
+                <h3><i class="fa-solid fa-building"></i> ¿Quiénes son sus fabricantes?</h3>
+                <p>${item.manufacturers}</p>
+            `;
+        } else {
+            document.getElementById('content').innerHTML = "<h1>Instrumento no encontrado</h1>";
+        }
+    </script>
+</body>
+</html>

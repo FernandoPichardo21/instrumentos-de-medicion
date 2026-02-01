@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medidores de Presión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-light: #302b63;
+            --primary-glow: #00d2ff;
+            --text-white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-hover: rgba(255, 255, 255, 0.2);
+            --silver-accent: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at center, var(--bg-light), var(--bg-dark));
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Botón de regreso */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--primary-glow);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 30px;
+            transition: 0.3s;
+            border: 1px solid var(--primary-glow);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-glow);
+            color: var(--bg-dark);
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #bdc3c7, #2c3e50);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* --- ESTILO DE LA GRID GENERAL --- */
+        h2.section-title {
+            border-left: 5px solid var(--primary-glow);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: var(--silver-accent);
+        }
+
+        .general-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .card-link {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-link:hover {
+            background: var(--card-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.2);
+            border-color: var(--primary-glow);
+        }
+
+        .card-link i { margin-left: 10px; color: var(--primary-glow); }
+
+        /* --- ESTILO DE LOS DROPDOWNS (Acordeones) --- */
+        .dropdown-container {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* Usamos el elemento details/summary nativo para la funcionalidad desplegable */
+        details {
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        summary {
+            padding: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none; /* Ocultar triangulo por defecto */
+            color: var(--primary-glow);
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        summary:after {
+            content: '\f078'; /* Icono flecha abajo FontAwesome */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            transition: transform 0.3s;
+        }
+
+        details[open] summary:after {
+            transform: rotate(180deg);
+        }
+
+        details[open] summary {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown-content {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Grid dentro del dropdown */
+            gap: 15px;
+            background: rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .general-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Inicio
+    </a>
+
+    <header>
+        <h1>Instrumentos de Presión</h1>
+        <p style="opacity: 0.7;">Selecciona un instrumento para ver sus detalles</p>
+    </header>
+
+    <main>
+        
+        <h2 class="section-title">Elementos Principales</h2>
+        <div class="general-grid">
+            <a href="detalle.html?id=barometro" class="card-link">Barómetro cubeta <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=manometro_u" class="card-link">Manómetro de tubo en U <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=manometro_inclinado" class="card-link">Manómetro de tubo inclinado <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=manometro_toro" class="card-link">Manómetro de toro pendular <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=manometro_campana" class="card-link">Manómetro de campana <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=bourdon" class="card-link">Tubo de Bourdon <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=espiral" class="card-link">Elemento en espiral <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=helicoidal" class="card-link">Elemento helicoidal <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=diafragma" class="card-link">Diafragma <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=fuelle" class="card-link">Fuelle <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=absoluta" class="card-link">Presión Absoluta <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="detalle.html?id=sello" class="card-link">Sello Volumétrico <i class="fa-solid fa-chevron-right"></i></a>
+            
+            <a href="detalle.html?id=resistivos" class="card-link">Instrumentos Resistivos <i class="fa-solid fa-bolt"></i></a>
+            <a href="detalle.html?id=magneticos" class="card-link">Instrumentos Magnéticos <i class="fa-solid fa-magnet"></i></a>
+            <a href="detalle.html?id=inductivos" class="card-link">Instrumentos Inductivos <i class="fa-solid fa-bolt"></i></a>
+            <a href="detalle.html?id=reluctancia" class="card-link">Reluctancia Variable <i class="fa-solid fa-bolt"></i></a>
+            <a href="detalle.html?id=capacitivos" class="card-link">Capacitivos <i class="fa-solid fa-microchip"></i></a>
+            <a href="detalle.html?id=galgas" class="card-link">Galgas Extensiométricas <i class="fa-solid fa-ruler-horizontal"></i></a>
+            <a href="detalle.html?id=galgas_cem" class="card-link">Galgas Cementadas <i class="fa-solid fa-ruler-horizontal"></i></a>
+            <a href="detalle.html?id=galgas_sin" class="card-link">Galgas Sin Cementar <i class="fa-solid fa-ruler-horizontal"></i></a>
+            <a href="detalle.html?id=piezoresistivos" class="card-link">Sensores Piezoresistivos <i class="fa-solid fa-microchip"></i></a>
+            <a href="detalle.html?id=silicio" class="card-link">Silicio Difundido <i class="fa-solid fa-microchip"></i></a>
+            <a href="detalle.html?id=extensometricos" class="card-link">Extensométricos <i class="fa-solid fa-ruler"></i></a>
+            <a href="detalle.html?id=piezoelectricos" class="card-link">Sensores Piezoeléctricos <i class="fa-solid fa-bolt"></i></a>
+        </div>
+
+        <h2 class="section-title">Clasificación Específica</h2>
+
+        <div class="dropdown-container">
+            <details>
+                <summary><i class="fa-solid fa-gears" style="margin-right: 10px;"></i> Mecánicos</summary>
+                <div class="dropdown-content">
+                    <a href="detalle.html?id=manometro_u" class="card-link">Manómetro de Tubo en U <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="detalle.html?id=mcleod" class="card-link">McLeod <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </details>
+        </div>
+
+        <div class="dropdown-container">
+            <details>
+                <summary><i class="fa-solid fa-temperature-full" style="margin-right: 10px;"></i> Térmicos / Vacío</summary>
+                <div class="dropdown-content">
+                    <a href="detalle.html?id=termopar_vac" class="card-link">Termopar <i class="fa-solid fa-fire"></i></a>
+                    <a href="detalle.html?id=bimetalico" class="card-link">Medidor Bimetálico <i class="fa-solid fa-fire"></i></a>
+                    <a href="detalle.html?id=pirani" class="card-link">Medidor Pirani <i class="fa-solid fa-fire"></i></a>
+                    <a href="detalle.html?id=filamento_caliente" class="card-link">Ionización (Filamento Caliente) <i class="fa-solid fa-bolt"></i></a>
+                    <a href="detalle.html?id=catodo_frio" class="card-link">Ionización (Cátodo Frío) <i class="fa-solid fa-snowflake"></i></a>
+                </div>
+            </details>
+        </div>
+
+    </main>
+
+    <footer>
+        IQF01SV-25<br>
+        Universidad Tecnológica San Juan Del Rio Querétaro
+    </footer>
+
+</body>
+</html>
