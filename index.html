@@ -140,9 +140,8 @@
             color: rgba(255, 255, 255, 0.9);
         }
 
-        /* Clase para abrir el acordeón mediante JS */
         .accordion-item.active .accordion-content {
-            max-height: 1000px; /* Suficiente para el texto */
+            max-height: 1000px;
         }
 
         .accordion-item.active .fa-chevron-down {
@@ -207,22 +206,45 @@
             opacity: 1;
         }
 
+        /* --- FOOTER CORREGIDO --- */
         footer {
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(5px);
-            text-align: center;
-            padding: 25px;
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
+            display: flex; /* IMPORTANTE: Para poder alinear */
+            flex-direction: column; /* Elementos uno debajo del otro */
+            align-items: center; /* Centrar horizontalmente */
             justify-content: center;
+            gap: 20px;
+            padding: 30px 20px;
+            background: rgba(15, 12, 41, 0.9); /* Fondo un poco más oscuro para cerrar la página */
+            border-top: 1px solid rgba(255, 255, 255, 0.1); /* Línea sutil superior */
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box; /* Evita que el padding aumente el ancho */
+        }
+
+        .footer-banner {
+            width: 100%;
+            max-width: 600px; /* Reduje un poco para que se vea más elegante */
+            height: auto;
+            max-height: 100px;
+            object-fit: contain;
+            margin-bottom: 5px;
+        }
+
+        .footer-content-box {
+            display: flex;
             align-items: center;
+            justify-content: center;
             gap: 15px;
+            flex-wrap: wrap; /* Si la pantalla es muy pequeña, se acomoda */
         }
 
         .footer-logo {
-            font-size: 2.5rem;
-            color: rgba(255,255,255,0.5);
+            font-size: 2rem;
+            color: var(--primary-glow);
+        }
+        
+        .footer-text {
+            text-align: left;
         }
 
         @media (max-width: 768px) {
@@ -232,6 +254,10 @@
             .header-icon { display: none; }
             h1 { font-size: 1.4rem; }
             .menu-btn, .accordion-header { font-size: 1.1rem; padding: 20px; }
+            
+            /* Ajuste footer móvil */
+            .footer-content-box { text-align: center; }
+            .footer-text { text-align: center; }
         }
     </style>
 </head>
@@ -303,10 +329,14 @@
     </main>
 
     <footer>
-        <i class="fa-solid fa-university footer-logo"></i> 
-        <div>
-            <strong>IQF01SV-25</strong><br>
-            Universidad Tecnológica San Juan Del Rio Querétaro
+        <img src="footer.jpeg" alt="Logos Institucionales" class="footer-banner">
+
+        <div class="footer-content-box">
+            <i class="fa-solid fa-university footer-logo"></i> 
+            <div class="footer-text">
+                <strong>IQF01SV-25</strong><br>
+                Universidad Tecnológica San Juan Del Rio Querétaro
+            </div>
         </div>
     </footer>
 
