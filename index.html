@@ -14,11 +14,12 @@
             --bg-light: #302b63;
             --primary-glow: #00d2ff;
             --text-white: #ffffff;
-            /* Colores de botones según la imagen */
             --btn-temp-start: #ff8c00; --btn-temp-end: #ff4500;
             --btn-nivel-start: #00c6ff; --btn-nivel-end: #0072ff;
             --btn-presion-start: #bdc3c7; --btn-presion-end: #2c3e50;
             --btn-flujo-start: #2ecc71; --btn-flujo-end: #16a085;
+            /* Color para el acordeón */
+            --btn-intro-start: #8e44ad; --btn-intro-end: #6c3483;
         }
 
         body {
@@ -27,13 +28,11 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            /* Fondo degradado tecnológico */
             background: radial-gradient(circle at center, var(--bg-light), var(--bg-dark));
             color: var(--text-white);
             overflow-x: hidden;
         }
 
-        /* Efecto de partículas de fondo sutiles (opcional) */
         body::before {
             content: '';
             position: absolute;
@@ -45,7 +44,6 @@
             z-index: -1;
         }
 
-        /* HEADER Estilo Barra Superior */
         header {
             padding: 20px;
             text-align: center;
@@ -79,7 +77,6 @@
             color: rgba(255, 255, 255, 0.7);
         }
 
-        /* MAIN CONTAINER con efecto Glassmorphism */
         main {
             flex: 1;
             display: flex;
@@ -100,6 +97,62 @@
             width: 100%;
         }
 
+        /* ESTILOS DEL ACORDEÓN */
+        .accordion-item {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 20px 35px;
+            background: linear-gradient(135deg, var(--btn-intro-start), var(--btn-intro-end));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            filter: brightness(1.1);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .accordion-text {
+            padding: 25px 35px;
+            text-align: justify;
+            line-height: 1.6;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Clase para abrir el acordeón mediante JS */
+        .accordion-item.active .accordion-content {
+            max-height: 1000px; /* Suficiente para el texto */
+        }
+
+        .accordion-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .fa-chevron-down {
+            transition: transform 0.3s ease;
+        }
+
         /* GRID MENU 2x2 */
         .menu-grid {
             display: grid;
@@ -107,7 +160,6 @@
             gap: 30px;
         }
 
-        /* Estilos generales de los botones */
         .menu-btn {
             display: flex;
             align-items: center;
@@ -135,27 +187,16 @@
             transition: transform 0.3s ease;
         }
 
-        /* Colores Específicos para cada botón (Gradientes) */
-        .btn-temp {
-            background: linear-gradient(135deg, var(--btn-temp-start), var(--btn-temp-end));
-        }
-
-        .btn-nivel {
-            background: linear-gradient(135deg, var(--btn-nivel-start), var(--btn-nivel-end));
-        }
-
-        .btn-presion {
-            background: linear-gradient(135deg, var(--btn-presion-start), var(--btn-presion-end));
-            color: #2c3e50; /* Texto oscuro para el botón plateado */
+        .btn-temp { background: linear-gradient(135deg, var(--btn-temp-start), var(--btn-temp-end)); }
+        .btn-nivel { background: linear-gradient(135deg, var(--btn-nivel-start), var(--btn-nivel-end)); }
+        .btn-presion { 
+            background: linear-gradient(135deg, var(--btn-presion-start), var(--btn-presion-end)); 
+            color: #2c3e50; 
             font-weight: 700;
         }
         .btn-presion i { color: #2c3e50; }
+        .btn-flujo { background: linear-gradient(135deg, var(--btn-flujo-start), var(--btn-flujo-end)); }
 
-        .btn-flujo {
-            background: linear-gradient(135deg, var(--btn-flujo-start), var(--btn-flujo-end));
-        }
-
-        /* Hover Effects */
         .menu-btn:hover {
             transform: translateY(-5px) scale(1.02);
             box-shadow: 0 15px 30px rgba(0,0,0,0.4);
@@ -166,7 +207,6 @@
             opacity: 1;
         }
 
-        /* FOOTER */
         footer {
             background: rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(5px);
@@ -181,26 +221,17 @@
         }
 
         .footer-logo {
-            font-size: 2.5rem; /* Usando un icono como placeholder de logo */
+            font-size: 2.5rem;
             color: rgba(255,255,255,0.5);
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
-            .menu-grid {
-                grid-template-columns: 1fr; /* 1 columna en móviles */
-                gap: 20px;
-            }
-            .glass-container {
-                padding: 30px 20px;
-            }
-            header {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .header-icon { display: none; /* Ocultar iconos del header en pantallas muy pequeñas */ }
+            .menu-grid { grid-template-columns: 1fr; gap: 20px; }
+            .glass-container { padding: 30px 20px; }
+            header { flex-direction: column; gap: 10px; }
+            .header-icon { display: none; }
             h1 { font-size: 1.4rem; }
-            .menu-btn { font-size: 1.1rem; padding: 20px; }
+            .menu-btn, .accordion-header { font-size: 1.1rem; padding: 20px; }
         }
     </style>
 </head>
@@ -216,6 +247,26 @@
 
     <main>
         <div class="glass-container">
+            
+            <div class="accordion-item" id="introAccordion">
+                <button class="accordion-header" onclick="toggleAccordion()">
+                    <div>
+                        <i class="fa-solid fa-circle-info" style="margin-right: 15px;"></i>
+                        Introducción
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-text">
+                        La medición es un elemento esencial en procesos farmacéuticos, esta permite cuantificar y controlar con precisión variables que intervienen en el desarrollo, producción y control de calidad de los medicamentos. A través de la medición se asignan valores numéricos de propiedades físicas, químicas y biológicas, como la concentración, el peso, el volumen, la pureza y la estabilidad, siguiendo unidades estandarizadas en normatividades.
+                        <br><br>
+                        La relevancia en el ámbito farmacéutico radica en la medición facilita la diferenciación precisa entre materias primas, productos intermedios y productos terminados, asi garantizando la uniformidad, seguridad y eficacia de cada lote. la medición permite la identificar variaciones mínimas entre procesos, detectar desviaciones, comparar resultados y asegurar el cumplimiento de especificaciones regulatorias.
+                        <br><br>
+                        Asimismo, la medición es fundamental para la validación de procesos, el control de calidad y la toma de decisiones, ya que permite evaluar el desempeño de cada etapa productiva y diferenciar condiciones aceptables de aquellas que representan un riesgo para la calidad del medicamento. De este modo, la medición se convierte en una herramienta clave para asegurar la confiabilidad de los procesos farmacéuticos y la protección de la salud del paciente.
+                    </div>
+                </div>
+            </div>
+
             <div class="menu-grid">
                 <a href="temperatura.html" class="menu-btn btn-temp">
                     <div>
@@ -258,6 +309,13 @@
             Universidad Tecnológica San Juan Del Rio Querétaro
         </div>
     </footer>
+
+    <script>
+        function toggleAccordion() {
+            const accordion = document.getElementById('introAccordion');
+            accordion.classList.toggle('active');
+        }
+    </script>
 
 </body>
 </html>
